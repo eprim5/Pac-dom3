@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pac Dom - Domina tu Fuerza</title>
+    <!-- Tailwind CSS para diseño moderno y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome para iconos -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            scroll-behavior: smooth;
+        }
+
+        .text-neon {
+            color: #ccff00;
+        }
+
+        .bg-neon {
+            background-color: #ccff00;
+        }
+
+        .border-neon {
+            border-color: #ccff00;
+        }
+
+        /* Hero Background */
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(10,10,10,1)), 
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Glassmorphism effects */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(204, 255, 0, 0.2);
+        }
+
+        /* Custom transitions */
+        .hover-lift {
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-10px);
+            border-color: #ccff00;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 flex justify-between items-center">
+        <div class="text-2xl font-black tracking-tighter">
+            PAC <span class="text-neon">DOM</span>
+        </div>
+        
+        <div class="hidden md:flex space-x-8 font-medium uppercase text-xs tracking-widest">
+            <a href="#inicio" class="hover:text-neon transition">Inicio</a>
+            <a href="#servicios" class="hover:text-neon transition">Servicios</a>
+            <a href="#clases" class="hover:text-neon transition">Clases</a>
+            <a href="#planes" class="hover:text-neon transition">Planes</a>
+            <a href="#contacto" class="hover:text-neon transition">Contacto</a>
+        </div>
+
+        <button onclick="openModal()" class="bg-neon text-black px-6 py-2 rounded-full font-bold uppercase text-xs tracking-wider hover:scale-105 transition transform">
+            Únete Ahora
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative h-screen flex items-center justify-center hero-gradient px-6">
+        <div class="text-center max-w-4xl">
+            <h1 class="text-6xl md:text-8xl font-black mb-6 leading-tight uppercase">
+                Domina tu <span class="text-neon underline decoration-4 underline-offset-8">Fuerza</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                En Pac Dom no solo entrenamos cuerpos, forjamos voluntades. Conviértete en la mejor versión de ti mismo con nuestros programas de alto impacto.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#servicios" class="bg-white text-black px-8 py-4 rounded-full font-extrabold uppercase tracking-widest hover:bg-neon transition">
+                    Ver Servicios
+                </a>
+                <a href="#clases" class="border-2 border-white px-8 py-4 rounded-full font-extrabold uppercase tracking-widest hover:border-neon hover:text-neon transition">
+                    Clases de Judo y Spinning
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios Generales -->
+    <section id="servicios" class="py-24 px-6 bg-[#0f0f0f]">
+        <div class="container mx-auto">
+            <div class="mb-16 text-center">
+                <h2 class="text-4xl font-black mb-4 uppercase tracking-tighter">Servicios <span class="text-neon">Premium</span></h2>
+                <div class="w-24 h-1 bg-neon mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card p-8 rounded-2xl hover-lift">
+                    <i class="fa-solid fa-dumbbell text-neon text-4xl mb-6"></i>
+                    <h3 class="text-2xl font-bold mb-4 uppercase">Pesas Libres</h3>
+                    <p class="text-gray-400">Amplia zona de mancuernas y barras olímpicas para hipertrofia y fuerza máxima.</p>
+                </div>
+                <div class="glass-card p-8 rounded-2xl hover-lift">
+                    <i class="fa-solid fa-bolt text-neon text-4xl mb-6"></i>
+                    <h3 class="text-2xl font-bold mb-4 uppercase">Cross Training</h3>
+                    <p class="text-gray-400">Entrenamientos funcionales de alta intensidad para mejorar potencia y agilidad.</p>
+                </div>
+                <div class="glass-card p-8 rounded-2xl hover-lift">
+                    <i class="fa-solid fa-person-running text-neon text-4xl mb-6"></i>
+                    <h3 class="text-2xl font-bold mb-4 uppercase">Cardio Zona</h3>
+                    <p class="text-gray-400">Máquinas de última generación para mejorar tu resistencia cardiovascular.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clases Especializadas (Judo y Spinning) -->
+    <section id="clases" class="py-24 px-6 bg-[#0a0a0a]">
+        <div class="container mx-auto">
+            <div class="mb-16 text-center">
+                <h2 class="text-4xl font-black mb-4 uppercase tracking-tighter">Clases <span class="text-neon">Especializadas</span></h2>
+                <p class="text-gray-400">Aprende nuevas disciplinas con los mejores instructores.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                <!-- Judo -->
+                <div class="relative group overflow-hidden rounded-3xl">
+                    <img src="https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=1000&auto=format&fit=crop" alt="Judo en Pac Dom" class="w-full h-80 object-cover opacity-60 group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent flex flex-col justify-end p-8">
+                        <div class="flex items-center mb-4">
+                            <i class="fa-solid fa-user-ninja text-neon text-3xl mr-4"></i>
+                            <h3 class="text-3xl font-black uppercase">Judo</h3>
+                        </div>
+                        <p class="text-gray-200 mb-4">Disciplina, técnica y defensa personal. Clases para todos los niveles, desde principiantes hasta cinturones negros.</p>
+                        <ul class="text-sm space-y-1 text-neon font-bold mb-6">
+                            <li><i class="fa-solid fa-check mr-2"></i> Tradición y respeto</li>
+                            <li><i class="fa-solid fa-check mr-2"></i> Preparación competitiva</li>
+                        </ul>
+                        <button onclick="openModal()" class="w-fit border-b-2 border-neon text-neon font-bold py-1 hover:text-white hover:border-white transition">Solicitar Horarios</button>
+                    </div>
+                </div>
+
+                <!-- Spinning -->
+                <div class="relative group overflow-hidden rounded-3xl">
+                    <img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?q=80&w=1000&auto=format&fit=crop" alt="Spinning en Pac Dom" class="w-full h-80 object-cover opacity-60 group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent flex flex-col justify-end p-8">
+                        <div class="flex items-center mb-4">
+                            <i class="fa-solid fa-bicycle text-neon text-3xl mr-4"></i>
+                            <h3 class="text-3xl font-black uppercase">Spinning</h3>
+                        </div>
+                        <p class="text-gray-200 mb-4">Quema calorías al ritmo de la música más intensa. Mejora tu potencia aeróbica en nuestras sesiones guiadas.</p>
+                        <ul class="text-sm space-y-1 text-neon font-bold mb-6">
+                            <li><i class="fa-solid fa-check mr-2"></i> Música motivadora</li>
+                            <li><i class="fa-solid fa-check mr-2"></i> Monitores profesionales</li>
+                        </ul>
+                        <button onclick="openModal()" class="w-fit border-b-2 border-neon text-neon font-bold py-1 hover:text-white hover:border-white transition">Reservar Bicicleta</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Planes de Membresía -->
+    <section id="planes" class="py-24 px-6 bg-[#0f0f0f]">
+        <div class="container mx-auto">
+            <div class="mb-16 text-center">
+                <h2 class="text-4xl font-black mb-4 uppercase tracking-tighter">Elige tu <span class="text-neon">Plan</span></h2>
+                <div class="w-24 h-1 bg-neon mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Plan Básico -->
+                <div class="glass-card p-10 rounded-3xl flex flex-col items-center">
+                    <h3 class="text-xl font-bold mb-6 uppercase">Básico</h3>
+                    <div class="mb-8">
+                        <span class="text-5xl font-black">$25</span><span class="text-gray-500">/mes</span>
+                    </div>
+                    <ul class="space-y-4 mb-10 text-gray-400 w-full text-center">
+                        <li>Acceso Gym 08:00 - 16:00</li>
+                        <li>Zona de Musculación</li>
+                        <li class="line-through">Clases Especializadas</li>
+                    </ul>
+                    <button class="w-full py-4 rounded-xl border border-white hover:bg-white hover:text-black font-bold transition">SELECCIONAR</button>
+                </div>
+
+                <!-- Plan PRO -->
+                <div class="glass-card p-10 rounded-3xl flex flex-col items-center border-neon bg-neon/5 relative">
+                    <div class="absolute -top-4 bg-neon text-black text-xs font-black px-4 py-1 rounded-full uppercase">Más Popular</div>
+                    <h3 class="text-xl font-bold mb-6 uppercase">Pro</h3>
+                    <div class="mb-8">
+                        <span class="text-5xl font-black text-neon">$45</span><span class="text-gray-500">/mes</span>
+                    </div>
+                    <ul class="space-y-4 mb-10 text-gray-200 w-full text-center">
+                        <li>Acceso 24/7 Ilimitado</li>
+                        <li>Clases de Judo y Spinning</li>
+                        <li>Evaluación Física Mensual</li>
+                    </ul>
+                    <button class="w-full py-4 rounded-xl bg-neon text-black font-black hover:brightness-110 transition">COMENZAR YA</button>
+                </div>
+
+                <!-- Plan Elite -->
+                <div class="glass-card p-10 rounded-3xl flex flex-col items-center">
+                    <h3 class="text-xl font-bold mb-6 uppercase">Elite</h3>
+                    <div class="mb-8">
+                        <span class="text-5xl font-black">$75</span><span class="text-gray-500">/mes</span>
+                    </div>
+                    <ul class="space-y-4 mb-10 text-gray-400 w-full text-center">
+                        <li>Todo lo del Plan PRO</li>
+                        <li>Entrenador Personalizado</li>
+                        <li>Acceso a Invitados</li>
+                    </ul>
+                    <button class="w-full py-4 rounded-xl border border-white hover:bg-white hover:text-black font-bold transition">SELECCIONAR</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario de Contacto -->
+    <section id="contacto" class="py-24 px-6">
+        <div class="container mx-auto max-w-4xl">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="text-5xl font-black mb-8 uppercase italic tracking-tighter">Contáctanos</h2>
+                    <p class="text-gray-400 mb-10">¿Tienes dudas sobre nuestras clases de Judo o Spinning? Déjanos un mensaje y te responderemos en breve.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-location-dot text-neon mr-4 text-xl"></i>
+                            <p>Calle Deportiva 45, Sector Gym, Ciudad</p>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-phone text-neon mr-4 text-xl"></i>
+                            <p>+34 900 123 456</p>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-envelope text-neon mr-4 text-xl"></i>
+                            <p>hola@pacdom.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="contactForm" class="space-y-4">
+                    <input type="text" placeholder="Nombre" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl focus:outline-none focus:border-neon transition" required>
+                    <input type="email" placeholder="Email" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl focus:outline-none focus:border-neon transition" required>
+                    <textarea placeholder="Mensaje" rows="4" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl focus:outline-none focus:border-neon transition" required></textarea>
+                    <button type="submit" class="w-full bg-white text-black font-black py-4 rounded-xl hover:bg-neon transition">ENVIAR</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/5 bg-black text-center">
+        <div class="text-2xl font-black mb-6 tracking-tighter">
+            PAC <span class="text-neon">DOM</span>
+        </div>
+        <div class="flex justify-center space-x-6 mb-8">
+            <a href="#" class="text-gray-500 hover:text-neon transition text-2xl"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="text-gray-500 hover:text-neon transition text-2xl"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" class="text-gray-500 hover:text-neon transition text-2xl"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+        <p class="text-gray-600 text-sm italic">© 2024 Pac Dom Gym. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Modal para suscripción -->
+    <div id="modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-6">
+        <div class="absolute inset-0 bg-black/90 backdrop-blur-md" onclick="closeModal()"></div>
+        <div class="glass-card relative z-10 w-full max-w-md p-10 rounded-3xl border-neon shadow-2xl">
+            <h3 class="text-3xl font-black mb-4 uppercase">Consigue un <span class="text-neon">Día Gratis</span></h3>
+            <p class="text-gray-400 mb-8">Déjanos tu email y te enviaremos un pase VIP para que pruebes nuestras máquinas o clases.</p>
+            <input type="email" id="modalEmail" placeholder="Tu mejor email" class="w-full bg-white/5 border border-white/20 p-4 rounded-xl mb-4 focus:outline-none focus:border-neon transition">
+            <button onclick="handleSubscribe()" class="w-full bg-neon text-black font-black py-4 rounded-xl hover:brightness-110 transition">ENVIAR PASE</button>
+            <button onclick="closeModal()" class="mt-6 text-gray-500 text-sm hover:text-white transition w-full">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Mensaje de Éxito Custom -->
+    <div id="successToast" class="fixed bottom-10 right-10 z-[70] hidden glass-card p-6 border-neon rounded-2xl animate-bounce">
+        <div class="flex items-center text-neon font-bold">
+            <i class="fa-solid fa-circle-check mr-3 text-2xl"></i>
+            <span>¡Enviado con éxito! Revisa tu correo.</span>
+        </div>
+    </div>
+
+    <script>
+        // Navbar scroll effect
+        window.onscroll = function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('nav-scrolled');
+                nav.classList.replace('py-4', 'py-2');
+            } else {
+                nav.classList.remove('nav-scrolled');
+                nav.classList.replace('py-2', 'py-4');
+            }
+        };
+
+        // Modal Logic
+        function openModal() {
+            document.getElementById('modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+
+        function handleSubscribe() {
+            const email = document.getElementById('modalEmail').value;
+            if (email) {
+                closeModal();
+                showToast();
+            }
+        }
+
+        // Form Submission logic
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showToast();
+            this.reset();
+        });
+
+        function showToast() {
+            const toast = document.getElementById('successToast');
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
